@@ -274,8 +274,7 @@ elif page == "Churn Prediction":
             "RFM_Score": rfm_score
         }
 
-        api_url = "http://127.0.0.1:8000/predict"
-
+        api_url = "https://customer-360-ai-churn-prediction.onrender.com/predict"
         try:
             response = requests.post(
                 api_url,
@@ -308,17 +307,22 @@ elif page == "Churn Prediction":
 
                 st.progress(probability)
 
+        except requests.exceptions.Timeout:
+            st.error("API is taking too long to respond. Please try again.")
+
         except requests.exceptions.ConnectionError:
             st.error(
-                "Cannot connect to FastAPI. "
-                "Please start your backend server."
+                "Cannot connect to the deployed FastAPI backend. "
+                "Please check whether the API is live."
             )
 
         except requests.exceptions.RequestException as error:
             st.error(f"API request failed: {error}")
-   
 
+        except (KeyError, ValueError) as error:
+            st.error(f"Invalid API response: {error}")
 
+            
 elif page == "Business Insights":
 
     st.header("Business Insights")
